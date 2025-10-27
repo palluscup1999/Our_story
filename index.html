@@ -163,9 +163,9 @@
       display: flex;
       justify-content: center;
       gap: 20px;
-      margin-top: 10px;
+      margin-top: 20px;
       position: absolute;
-      bottom: 10px;
+      bottom: 20px;
       width: 100%;
       z-index: 3;    
     }
@@ -457,20 +457,66 @@ Here’s to us — our laughter, our love, our story, and the forever we’ve be
   // Hide Back button on the first page
   if (currentPage === 0) backBtn.style.display = "none";
 
-  // ✅ If it’s the last (Proposal) page — hide Next and show glowing message
-  if (currentPage === pages.length - 1) {
-    nextBtn.style.display = "none";
-    const glowMsg = document.createElement("div");
-    glowMsg.innerHTML = `<h2 style="
-      color: #ff1493; 
-      text-shadow: 0 0 10px #ff69b4, 0 0 20px #ff1493; 
-      animation: glow 1.5s ease-in-out infinite alternate;">
-      💖 Forever Together 💖
-    </h2>`;
-    glowMsg.style.marginTop = "20px";
-    contentArea.appendChild(glowMsg);
-  }
+ // ✅ If it’s the last (Proposal) page — hide Next and show Yes/No buttons + glowing message
+if (currentPage === pages.length - 1) {
+  nextBtn.style.display = "none";
 
+  // 💖 Add glowing “Forever Together” message (optional, at top of proposal page)
+  const glowMsg = document.createElement("div");
+  glowMsg.innerHTML = `<h2 style="
+    color: #ff1493; 
+    text-shadow: 0 0 10px #ff69b4, 0 0 20px #ff1493; 
+    animation: glow 1.5s ease-in-out infinite alternate;
+    text-align: center;">
+    💖 Forever Together 💖
+  </h2>`;
+  glowMsg.style.marginTop = "20px";
+  contentArea.appendChild(glowMsg);
+
+  // 💞 Wait a moment to ensure text is loaded before inserting buttons after the target sentence
+  setTimeout(() => {
+    const targetSentence = Array.from(contentArea.querySelectorAll("p, span, div"))
+      .find(el => el.textContent.includes("Varad Joshi, will you keep choosing me"));
+
+    if (targetSentence) {
+      // 💞 Create Yes/No button container just below the sentence
+      const choiceDiv = document.createElement("div");
+      choiceDiv.style.marginTop = "25px";
+      choiceDiv.style.display = "flex";
+      choiceDiv.style.justifyContent = "center";
+      choiceDiv.style.gap = "20px";
+      choiceDiv.innerHTML = `
+        <button id="yesBtn">💞 Yes 💞</button>
+        <button id="noBtn">😜 No</button>
+      `;
+
+      // Insert right after the target sentence
+      targetSentence.insertAdjacentElement("afterend", choiceDiv);
+
+      // 💬 Add logic for Yes/No behavior
+      const yesBtn = document.getElementById("yesBtn");
+      const noBtn = document.getElementById("noBtn");
+
+      if (yesBtn && noBtn) {
+        yesBtn.addEventListener("click", () => {
+          alert("That’s it! We’re officially stuck together forever 😆❤️");
+        });
+
+        noBtn.addEventListener("mouseover", () => {
+          const x = Math.random() * window.innerWidth * 0.6;
+          const y = Math.random() * window.innerHeight * 0.6;
+          noBtn.style.position = "absolute";
+          noBtn.style.left = `${x}px`;
+          noBtn.style.top = `${y}px`;
+        });
+
+        noBtn.addEventListener("click", () => {
+          alert("Nice try, but there’s no running from me! 😜");
+        });
+      }
+    }
+  }, 800);
+}
   sinceContainer.style.display = "none";
   bookElem.className = "book";
 
